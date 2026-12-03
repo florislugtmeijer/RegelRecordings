@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RegelRecordings</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-zoek" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-import" viewBox="0 0 16 16"><path d="M8 2v8m0 0-3-3m3 3 3-3M2.5 10.5v2a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-instellingen" viewBox="0 0 16 16"><path d="M13.18 8.41 L14.77 9.35 L13.74 11.83 L11.95 11.38 L11.38 11.95 L11.83 13.74 L9.35 14.77 L8.41 13.18 L7.59 13.18 L6.65 14.77 L4.17 13.74 L4.62 11.95 L4.05 11.38 L2.26 11.83 L1.23 9.35 L2.82 8.41 L2.82 7.59 L1.23 6.65 L2.26 4.17 L4.05 4.62 L4.62 4.05 L4.17 2.26 L6.65 1.23 L7.59 2.82 L8.41 2.82 L9.35 1.23 L11.83 2.26 L11.38 4.05 L11.95 4.62 L13.74 4.17 L14.77 6.65 L13.18 7.59 Z M10.2 8 A2.2 2.2 0 1 0 5.8 8 A2.2 2.2 0 1 0 10.2 8 Z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></symbol>
+  <symbol id="i-map" viewBox="0 0 16 16"><path d="M1.8 4.2a1 1 0 0 1 1-1h3.3l1.4 1.5h5.7a1 1 0 0 1 1 1v6.6a1 1 0 0 1-1 1H2.8a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-prullenbak" viewBox="0 0 16 16"><path d="M2.5 4h11M6 4V2.6h4V4M4 4l.7 9.2a1 1 0 0 0 1 .9h4.6a1 1 0 0 0 1-.9L12 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 16 16"><path d="M4 1.8h5l3 3v8.4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2.8a1 1 0 0 1 1-1z M9 1.8v3h3M5.3 8h5.4M5.3 10.5h5.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 16 16"><path d="M2.5 6.5v3M5 4.5v7M7.5 2.5v11M10 5v6M12.5 6.8v2.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 16 16"><path d="M2 2.8v4.4l6.6 6.6a1 1 0 0 0 1.4 0l3.8-3.8a1 1 0 0 0 0-1.4L7.2 2H2.8a.8.8 0 0 0-.8.8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="5" cy="5" r="1" fill="currentColor"/></symbol>
+</svg>
+
+<div class="venster">
+  <aside class="zijbalk">
+    <div class="zoekveld">
+      <svg><use href="#i-zoek"/></svg>
+      <input id="zoek" type="search" placeholder="Zoek">
+    </div>
+
+    <nav class="bron-lijst">
+      <button class="rij" id="alle-opnames"><span class="rij-naam">Alle opnames</span><span class="aantal" id="aantal-alle"></span></button>
+      <h3>Labels</h3>
+      <div id="label-filter"></div>
+      <h3>Opnames</h3>
+      <ul id="lijst"></ul>
+    </nav>
+  </aside>
+
+  <div class="inhoud">
+    <header class="werkbalk">
+      <div class="werkbalk-titel" id="werkbalk-titel">RegelRecordings</div>
+      <div class="werkbalk-knoppen">
+        <button id="knop-opnemen" class="opnemen-knop" title="Nieuwe opname"><span class="rec"></span>Opnemen</button>
+        <label class="pictogram-knop" title="Audio of tekst importeren">
+          <svg><use href="#i-import"/></svg>
+          <input id="import" type="file" accept="audio/*,video/*,.m4a,.mp3,.wav,.webm,.txt,.md,.srt" hidden>
+        </label>
+        <button id="knop-instellingen" class="pictogram-knop" title="Instellingen"><svg><use href="#i-instellingen"/></svg></button>
+      </div>
+    </header>
+
+    <section id="opname-paneel" class="opname-paneel" hidden>
+      <div class="opname-kop">
+        <span class="rec-indicator"></span>
+        <input id="opname-titel" placeholder="Nieuwe opname">
+      </div>
+      <canvas id="golf" height="56"></canvas>
+      <div class="opname-onder">
+        <span id="opname-tijd" class="tijd">0:00</span>
+        <div class="opname-knoppen">
+          <button id="knop-pauze" class="knop">Pauze</button>
+          <button id="knop-stop" class="knop gereed">Gereed</button>
+        </div>
+      </div>
+      <p class="voetnoot">Neemt de microfoon van deze Mac op. Bij een online vergadering hoor je anderen alleen als hun geluid uit de speakers komt. Laat dit tabblad open tot je op Gereed drukt.</p>
+    </section>
+
+    <main id="detail" class="detail">
+      <div class="leeg-scherm">
+        <p>Geen opname geselecteerd</p>
+        <span>Kies een opname links, of begin een nieuwe met Opnemen.</span>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="meldingen" class="meldingen"></div>
+<div id="sleep-laag" class="sleep-laag" hidden><div><svg><use href="#i-import"/></svg><p id="sleep-tekst">Zet neer om te importeren</p></div></div>
+
+<template id="detail-sjabloon">
+  <div class="kop">
+    <input class="titel" data-veld="titel" spellcheck="false">
+    <div class="ondertitel">
+      <span data-veld="datum"></span>
+      <span class="kop-knoppen">
+        <button class="pictogram-knop klein" data-actie="map" title="Toon in Finder"><svg><use href="#i-map"/></svg></button>
+        <button class="pictogram-knop klein rood" data-actie="verwijder" title="Verplaats naar prullenbak"><svg><use href="#i-prullenbak"/></svg></button>
+      </span>
+    </div>
+    <div class="labels">
+      <svg class="label-pictogram"><use href="#i-tag"/></svg>
+      <div class="label-chips" data-veld="labels"></div>
+      <input class="label-invoer" data-veld="nieuw-label" list="label-suggesties" placeholder="Voeg label toe">
+      <datalist id="label-suggesties"></datalist>
+    </div>
+    <audio data-veld="audio" controls preload="metadata"></audio>
+    <div class="bestanden" data-veld="bestanden"></div>
+  </div>
+
+  <div class="segment" role="tablist">
+    <button role="tab" data-tab="transcript">Transcript</button>
+    <button role="tab" data-tab="samenvatting">Samenvatting</button>
+  </div>
+
+  <section class="paneel" data-paneel="transcript">
+    <div class="paneel-balk">
+      <select class="popup" data-veld="whisper-model" title="Transcriptiemodel"></select>
+      <button class="knop accent" data-actie="transcriberen">Transcriberen</button>
+      <span class="vul"></span>
+      <div class="knoppengroep" data-veld="transcript-bestand">
+        <button class="knop" data-actie="open-transcript">Openen</button>
+        <button class="knop" data-actie="bewerk-transcript">Bewerk</button>
+      </div>
+      <label class="knop" title="Een bestaand transcript (.txt) aan deze opname koppelen">Importeer…<input type="file" accept=".txt,.md,.srt" data-veld="import-transcript" hidden></label>
+    </div>
+    <p class="bron" data-veld="transcript-bron"></p>
+    <div class="voortgang" data-veld="transcript-voortgang" hidden><div class="balk"><div></div></div><span></span></div>
+    <article class="tekst" data-veld="transcript"></article>
+  </section>
+
+  <section class="paneel" data-paneel="samenvatting">
+    <div class="paneel-balk">
+      <select class="popup" data-veld="samenvat-model" title="Samenvattingsmodel"></select>
+      <button class="knop accent" data-actie="samenvatten">Samenvatten</button>
+      <span class="vul"></span>
+      <div class="knoppengroep" data-veld="samenvatting-bestand">
+        <button class="knop" data-actie="open-samenvatting">Openen</button>
+        <button class="knop" data-actie="bewerk-samenvatting">Bewerk</button>
+      </div>
+      <label class="knop" title="Een bestaande samenvatting (.txt) aan deze opname koppelen">Importeer…<input type="file" accept=".txt,.md" data-veld="import-samenvatting" hidden></label>
+    </div>
+
+    <details class="prompt" data-veld="prompt">
+      <summary>Prompt</summary>
+      <p class="voetnoot">De instructie voor deze samenvatting. Je kunt hem hier voor één keer aanpassen; de standaard wijzig je bij Instellingen. Het transcript gaat er als bericht achteraan.</p>
+      <textarea data-veld="prompt-instructie" rows="9"></textarea>
+      <div class="prompt-onder">
+        <button class="knop" data-actie="prompt-herstel">Standaard terugzetten</button>
+      </div>
+      <p class="voetnoot" data-veld="prompt-woordenlijst"></p>
+      <div data-veld="prompt-gebruikt" hidden>
+        <h4>Gebruikt voor de huidige samenvatting</h4>
+        <pre data-veld="prompt-gebruikt-tekst"></pre>
+      </div>
+    </details>
+
+    <p class="bron" data-veld="samenvatting-bron"></p>
+    <div class="voortgang" data-veld="samenvatting-voortgang" hidden><div class="balk"><div></div></div><span></span></div>
+    <article class="tekst" data-veld="samenvatting"></article>
+  </section>
+</template>
+
+<dialog id="assistent" class="blad assistent">
+  <div class="assistent-raam">
+    <ol class="assistent-lijst" id="assistent-lijst"></ol>
+    <div class="assistent-inhoud" id="assistent-inhoud"></div>
+  </div>
+  <div class="assistent-knoppen">
+    <button class="knop" id="assistent-terug" type="button">Vorige</button>
+    <span class="vul"></span>
+    <button class="knop" id="assistent-over" type="button">Sla over</button>
+    <button class="knop accent" id="assistent-verder" type="button">Ga door</button>
+  </div>
+</dialog>
+
+<dialog id="instellingen" class="blad">
+  <form method="dialog">
+    <h2>Instellingen</h2>
+    <p class="midden"><button type="button" class="knop" id="knop-stappen">Stappen voor koppelen opnieuw doorlopen</button></p>
+
+    <h3>Claude</h3>
+    <div class="groep">
+      <div class="groep-rij">
+        <div>
+          <div id="claude-status">Niet ingelogd</div>
+          <div class="voetnoot" id="claude-uitleg"></div>
+        </div>
+        <button type="button" class="knop" id="knop-claude">Inloggen met Claude</button>
+      </div>
+    </div>
+
+    <h3>Transcriberen</h3>
+    <div class="groep">
+      <label class="groep-rij"><span>Standaardmodel</span><select class="popup" id="i-whisper"></select></label>
+      <label class="groep-rij"><span>Taal</span><input id="i-taal" class="kort" placeholder="nl"></label>
+      <label class="groep-rij"><span>Na opnemen meteen transcriberen</span><input id="i-auto" type="checkbox" class="schakelaar"></label>
+      <label class="groep-rij"><span>Herhaalde zinnen tegengaan<span class="voetnoot blok">Werkt alleen zonder woordenlijst.</span></span><input id="i-herhalen" type="checkbox" class="schakelaar"></label>
+      <label class="groep-rij kolom"><span>Woordenlijst<span class="voetnoot blok">Namen en vaktermen. Whisper spelt ze dan goed en maakt minder losse brokjes tekst.</span></span>
+        <textarea id="i-woordenlijst" rows="3" placeholder="Bijvoorbeeld: Overleg over de Omgevingswet. Namen: Jan, Fatima, Pieter. Termen: omgevingsplan, MIM."></textarea>
+      </label>
+    </div>
+    <div class="groep" id="whisper-modellen"></div>
+
+    <h3>Samenvatten</h3>
+    <div class="groep">
+      <label class="groep-rij"><span>Standaardmodel</span><select class="popup" id="i-samenvat"></select></label>
+      <label class="groep-rij kolom"><span>Standaardprompt</span><textarea id="i-instructie" rows="9"></textarea></label>
+    </div>
+
+    <h3>GPT (OpenAI)</h3>
+    <div class="groep">
+      <div class="groep-rij">
+        <div>
+          <div id="gpt-status">Niet gekoppeld</div>
+          <div class="voetnoot" id="gpt-uitleg"></div>
+        </div>
+        <button type="button" class="knop" id="knop-gpt">Koppel GPT…</button>
+      </div>
+    </div>
+
+    <h3>Lokale modellen (Ollama)</h3>
+    <div class="groep">
+      <div class="groep-rij"><span id="ollama-status"></span></div>
+    </div>
+    <div id="ollama-catalogus"></div>
+    <div class="groep">
+      <div class="groep-rij"><input id="i-ollama-model" placeholder="Andere modelnaam van ollama.com/library"><button type="button" class="knop" id="knop-ollama-pull">Ophalen</button></div>
+    </div>
+
+    <div class="blad-knoppen">
+      <button class="knop" value="annuleren" formnovalidate>Annuleer</button>
+      <button class="knop accent" value="opslaan">Bewaar</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="/app.js"></script>
+</body>
+</html>

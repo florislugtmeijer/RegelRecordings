@@ -1,0 +1,25 @@
+# Omgeving
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Jouw opnames en teksten horen nooit in de repo. Ze staan in ~/Opnames,
+# maar voor het geval de datamap ooit binnen deze map komt te staan:
+Opnames/
+data/
+*.m4a
+*.webm
+*.wav
+*.mp3
+*.mp4
+*.aac
+*.ogg
+*.flac
+*.srt
+transcript*.txt
+samenvatting*.txt
+meta.json
+instellingen.json
+*.bin
+*.part
